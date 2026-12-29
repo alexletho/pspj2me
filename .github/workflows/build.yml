@@ -38,12 +38,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: PSPJ2ME
-          path: |
-            PSPJ2ME-*.zip
-            EBOOT.PBP
+          path: PSPJ2ME-*.zip
 
-      - name: Attach files to the release
+      # Only the zip: it carries the license texts that must go with the EBOOT.
+      - name: Attach the package to the release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" PSPJ2ME-*.zip EBOOT.PBP --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" PSPJ2ME-*.zip --clobber
